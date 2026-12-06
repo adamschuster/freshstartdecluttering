@@ -1,0 +1,33 @@
+{
+  "$comment": "Images carried over from the original Webflow site. `npm run fetch-images` downloads any that are missing into public/images/. Once they are committed to the repo this file is only a record of where each one came from.",
+  "baseUrl": "https://cdn.prod.website-files.com/66a9d16a7cd3ab3b4e11b831/",
+  "images": {
+    "brand/logo.png": "689bff7c670411503365ac6b_LOGO_White_Background.png-removebg-preview.png",
+    "brand/logo-wide.png": "687c2408873346a516aa0e34_FRESH-START.png",
+    "brand/favicon-32.png": "691b8ff008ac1c7ccb151d60_Adobe_Express_-_file_256_32x32.png",
+    "brand/apple-touch-icon.png": "691b8ff5a0d881daf4b17f08_Adobe%20Express%20-%20file%20(256).png",
+
+    "people/kyra.jpg": "69acfc3bd9df6e0e0dd3dfe5_Kyra%20Headshots-31-p-1600.jpg",
+    "spaces/kitchen-organized.jpeg": "68819c2913d6b517238e3d02_ca92fc03-9710-474e-aa5e-343bad762f08.jpeg",
+    "spaces/living-room-organized.jpeg": "68819c8c1aaf92c22811c947_0018767e-4ade-4d3d-981f-d3ecfe78473d.jpeg",
+
+    "results/sunroom-before.avif": "66aad19573cdb263bc0f3c9a_Project%20Image%201%20Before.avif",
+    "results/sunroom-after.avif": "66aad195a296f74b706fc006_Project%20Image%201%20After.avif",
+    "results/bedroom-before.avif": "66ab3ad0023787dcce12e83d_Project%202%20Before.avif",
+    "results/bedroom-after.avif": "66ab3ad0e041917f908868c7_Project%202%20After.avif",
+    "results/garage-before.avif": "675a444b0fdc8cb4b0baaaf2_IMG_5434.avif",
+    "results/garage-after.avif": "675a444bddc1d1af9428dba6_IMG_5704.avif",
+    "results/walk-in-closet-before.avif": "66ab3ad169ac059178aad823_Project%203%20Before.avif",
+    "results/walk-in-closet-after.avif": "66ab3ad24cd2e8c07f22a01f_Project%203%20After.avif",
+    "results/kids-room-before.avif": "675a444b0fdc8cb4b0baaaf6_IMG_5794.avif",
+    "results/kids-room-after.avif": "675a444bc418cbdf222ed97f_IMG_5819.avif",
+    "results/moving-room-before.avif": "675a444b62e00a4ddd014cef_IMG_5049.avif",
+    "results/moving-room-after.avif": "675a444b62e00a4ddd014cd8_IMG_5818.avif",
+    "results/entry-closet-before.avif": "675a444bd40c967ca638e726_D7F21F75-75F6-464E-8C98-18CCE801D3D2.avif",
+    "results/entry-closet-after.avif": "675a444bddc1d1af9428db72_E35C507D-06F8-4D18-AAB5-AE4BCC9BCC8A.avif",
+    "results/guest-bedroom-before.avif": "675a444bf4832bc60b8df183_IMG_5345.avif",
+    "results/guest-bedroom-after.avif": "675a444bb2bcab118eef0ddc_IMG_5377.avif",
+    "results/closet-floor-before.avif": "675a444b7e0ef8e03f980c2d_IMG_5688%203.avif",
+    "results/closet-floor-after.avif": "675a444b012271ed6a7106ad_IMG_5701.avif"
+  }
+}

@@ -1,0 +1,47 @@
+---
+/**
+ * Call-to-action button / link.
+ *   <Button href="/#contact">Get Started</Button>
+ *   <Button href="/#services" variant="ghost">Explore Services</Button>
+ */
+import Icon from "./Icon.astro";
+import { url } from "../lib/url";
+
+interface Props {
+  href: string;
+  variant?: "primary" | "ghost" | "light";
+  size?: "md" | "lg";
+  arrow?: boolean;
+  class?: string;
+}
+
+const { href, variant = "primary", size = "md", arrow = true, class: className = "" } = Astro.props;
+
+const base =
+  "group relative inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 ease-out will-change-transform active:scale-[0.97]";
+
+const sizes = {
+  md: "px-6 py-3 text-sm",
+  lg: "px-7 py-4 text-base",
+};
+
+const variants = {
+  primary:
+    "bg-coral text-white shadow-glow hover:-translate-y-0.5 hover:bg-coral-dark hover:shadow-[0_16px_40px_-12px_rgb(241_101_76/0.75)]",
+  ghost:
+    "border border-ink/15 bg-white/50 text-ink backdrop-blur hover:-translate-y-0.5 hover:border-teal hover:bg-white hover:text-teal-dark",
+  light: "bg-white text-ink hover:-translate-y-0.5 hover:bg-cream",
+};
+---
+
+<a href={url(href)} class:list={[base, sizes[size], variants[variant], className]}>
+  <span><slot /></span>
+  {
+    arrow && (
+      <Icon
+        name="arrowRight"
+        class="size-4 transition-transform duration-300 group-hover:translate-x-1"
+      />
+    )
+  }
+</a>

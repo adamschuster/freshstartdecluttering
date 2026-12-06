@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/playfair-display";
+@import "@fontsource-variable/playfair-display/wght-italic.css";
+
+/* ─────────────────────────────────────────────────────────────
+   BRAND TOKENS
+   Colors are taken from the original site / logo. Change them here
+   and every component follows (e.g. `bg-teal`, `text-coral`).
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display Variable", ui-serif, Georgia, serif;
+
+  --color-cream: #fff8e1;
+  --color-cream-50: #fffcf2;
+  --color-sand: #f6ead0;
+  --color-ink: #273746;
+  --color-ink-soft: #4a5a68;
+  --color-ink-deep: #1b2733;
+  --color-teal: #3b8580;
+  --color-teal-dark: #2d6965;
+  --color-teal-light: #8cc3bd;
+  --color-mint: #eef5f3;
+  --color-coral: #f1654c;
+  --color-coral-dark: #d84f37;
+  --color-sun: #f4b400;
+  --color-peach: #fbc58f;
+
+  --shadow-soft: 0 1px 2px rgb(39 55 70 / 0.04), 0 8px 24px -8px rgb(39 55 70 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(39 55 70 / 0.05), 0 24px 48px -16px rgb(39 55 70 / 0.25);
+  --shadow-glow: 0 10px 30px -10px rgb(241 101 76 / 0.6);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-spin-slow: spin 90s linear infinite;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(0, -18px, 0) scale(1.04); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+/* ─────────────────────────────── Base ─────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-cream-50 font-sans text-ink antialiased;
+    overflow-x: clip; /* reveal animations slide in from the side; never let them cause sideways scroll */
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { @apply bg-teal text-white; }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal rounded-md;
+  }
+}
+
+/* ───────────────────────────── Components ──────────────────────────── */
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+  .section {
+    @apply py-20 sm:py-28;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-teal-dark;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-current opacity-60;
+  }
+  .heading-xl {
+    @apply text-[2.6rem] leading-[1.05] font-semibold sm:text-6xl lg:text-[3.6rem] xl:text-[4.2rem];
+  }
+  .heading-lg {
+    @apply text-3xl leading-tight font-semibold sm:text-4xl lg:text-5xl;
+  }
+  .lead {
+    @apply text-lg leading-relaxed text-ink-soft sm:text-xl;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-teal via-teal-dark to-teal bg-clip-text text-transparent;
+  }
+  .card {
+    @apply rounded-3xl border border-ink/5 bg-white/80 shadow-soft backdrop-blur-sm;
+  }
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  }
+  .form-input {
+    @apply w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-base text-ink shadow-sm transition
+      placeholder:text-ink-soft/50 hover:border-ink/20
+      focus:border-teal focus:ring-4 focus:ring-teal/15 focus:outline-none;
+  }
+}
+
+/* ──────────────────────── Scroll-reveal animation ─────────────────────
+   Elements with [data-reveal] fade/slide in when scrolled into view
+   (see src/scripts/reveal.ts). Without JS, or with reduced motion,
+   everything is simply visible.                                       */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.9s var(--ease-out-expo),
+    transform 0.9s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal="left"] { transform: translate3d(-36px, 0, 0); }
+.js [data-reveal="right"] { transform: translate3d(36px, 0, 0); }
+.js [data-reveal="zoom"] { transform: scale(0.94); }
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}

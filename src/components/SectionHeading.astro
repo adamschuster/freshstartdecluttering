@@ -1,0 +1,50 @@
+---
+/** Eyebrow + title + optional intro paragraph, used at the top of most sections. */
+interface Props {
+  eyebrow?: string;
+  title: string;
+  text?: string;
+  align?: "left" | "center";
+  dark?: boolean;
+  class?: string;
+}
+
+const { eyebrow, title, text, align = "center", dark = false, class: className = "" } = Astro.props;
+---
+
+<div
+  class:list={[
+    "max-w-3xl",
+    align === "center" ? "mx-auto text-center" : "",
+    className,
+  ]}
+>
+  {
+    eyebrow && (
+      <p
+        data-reveal
+        class:list={["eyebrow", align === "center" && "justify-center", dark && "text-teal-light"]}
+      >
+        {eyebrow}
+      </p>
+    )
+  }
+  <h2
+    data-reveal
+    style="--reveal-delay:80ms"
+    class:list={["heading-lg mt-4", dark && "text-white"]}
+  >
+    {title}
+  </h2>
+  {
+    text && (
+      <p
+        data-reveal
+        style="--reveal-delay:160ms"
+        class:list={["mt-5 text-lg leading-relaxed", dark ? "text-white/70" : "text-ink-soft"]}
+      >
+        {text}
+      </p>
+    )
+  }
+</div>

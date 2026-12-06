@@ -1,0 +1,59 @@
+---
+import SectionHeading from "../SectionHeading.astro";
+import Button from "../Button.astro";
+import Icon from "../Icon.astro";
+import { services } from "../../data/services";
+import { getResult } from "../../data/results";
+import { servicesIntro } from "../../data/content";
+import { url, img } from "../../lib/url";
+---
+
+<section id="services" class="section">
+  <div class="container-x">
+    <SectionHeading {...servicesIntro} />
+
+    <div class="mt-16 grid gap-6 md:grid-cols-3" data-reveal-stagger="120">
+      {
+        services.map((s) => {
+          const after = getResult(s.photo);
+          const cover = s.cover ?? { src: `results/${s.photo}-after.avif`, alt: after.after };
+          return (
+            <a
+              href={url(`/${s.slug}`)}
+              data-reveal
+              class="group card relative flex flex-col overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift"
+            >
+              <div class="relative aspect-[4/3] overflow-hidden">
+                <img
+                  src={img(cover.src)}
+                  alt={cover.alt}
+                  loading="lazy"
+                  class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent" />
+                <span class="absolute bottom-4 left-4 grid size-12 place-items-center rounded-2xl bg-white/90 text-teal shadow-soft backdrop-blur transition group-hover:bg-teal group-hover:text-white">
+                  <Icon name={s.icon} class="size-6" />
+                </span>
+              </div>
+              <div class="flex flex-1 flex-col p-7">
+                <h3 class="text-2xl font-semibold">{s.name}</h3>
+                <p class="mt-3 flex-1 leading-relaxed text-ink-soft">{s.summary}</p>
+                <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-teal-dark">
+                  Learn more
+                  <Icon
+                    name="arrowRight"
+                    class="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                  />
+                </span>
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+
+    <div class="mt-12 flex justify-center" data-reveal>
+      <Button href="/#contact">Get Started</Button>
+    </div>
+  </div>
+</section>

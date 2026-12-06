@@ -1,0 +1,62 @@
+---
+/**
+ * Hero used at the top of inner pages (About, service pages).
+ * Default slot = intro text. Optional `aside` slot = image/visual on the right.
+ */
+import Button from "./Button.astro";
+import { url } from "../lib/url";
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  breadcrumb?: string;
+}
+const { eyebrow, title, breadcrumb } = Astro.props;
+const hasAside = Astro.slots.has("aside");
+---
+
+<section class="relative overflow-hidden pt-32 pb-14 sm:pt-40 sm:pb-20">
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div class="absolute -top-40 -left-20 size-[30rem] animate-float rounded-full bg-peach/40 blur-3xl"></div>
+    <div
+      class="absolute -top-20 right-0 size-[26rem] animate-float rounded-full bg-teal-light/30 blur-3xl [animation-delay:-5s]"
+    >
+    </div>
+  </div>
+  <div class:list={["container-x", hasAside && "grid items-center gap-12 lg:grid-cols-12 lg:gap-14"]}>
+    <div class:list={[hasAside && "lg:col-span-7"]}>
+      {
+        breadcrumb && (
+          <nav aria-label="Breadcrumb" data-reveal class="mb-6 text-sm text-ink-soft">
+            <a href={url("/")} class="transition hover:text-teal">
+              Home
+            </a>
+            <span class="mx-2 opacity-50">/</span>
+            <span class="text-ink">{breadcrumb}</span>
+          </nav>
+        )
+      }
+      {eyebrow && <p data-reveal class="eyebrow">{eyebrow}</p>}
+      <h1
+        data-reveal
+        style="--reveal-delay:80ms"
+        class:list={["mt-4 max-w-4xl", hasAside ? "heading-lg lg:text-6xl" : "heading-xl"]}
+      >
+        {title}
+      </h1>
+      <div data-reveal style="--reveal-delay:160ms" class="mt-6 space-y-4 text-lg leading-relaxed text-ink-soft">
+        <slot />
+      </div>
+      <div data-reveal style="--reveal-delay:240ms" class="mt-8">
+        <Button href="#contact" size="lg">Get Started</Button>
+      </div>
+    </div>
+    {
+      hasAside && (
+        <div class="lg:col-span-5" data-reveal="zoom">
+          <slot name="aside" />
+        </div>
+      )
+    }
+  </div>
+</section>

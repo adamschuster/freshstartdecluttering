@@ -1,0 +1,80 @@
+---
+import Button from "../Button.astro";
+import { mission, packages } from "../../data/content";
+import { img } from "../../lib/url";
+---
+
+<section id="about" class="section">
+  <div class="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+    <div class="relative lg:col-span-5" data-reveal="left">
+      <div class="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-lift">
+        <img
+          src={img("spaces/kitchen-organized.jpeg")}
+          alt="A neatly organized kitchen with labeled storage and open shelving"
+          loading="lazy"
+          class="size-full object-cover"
+          data-parallax="-0.03"
+        />
+      </div>
+      <div
+        class="absolute -right-4 -bottom-6 max-w-[15rem] rounded-3xl bg-ink-deep p-6 text-white shadow-lift sm:-right-8"
+      >
+        <p class="font-display text-xl leading-snug italic">
+          “Functionality meets ease.”
+        </p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7">
+      <p data-reveal class="eyebrow">{mission.eyebrow}</p>
+      <h2 data-reveal style="--reveal-delay:80ms" class="heading-lg mt-4">{mission.title}</h2>
+      <div class="mt-7 space-y-5 text-lg leading-relaxed text-ink-soft" data-reveal-stagger="100">
+        {mission.paragraphs.map((p) => <p data-reveal>{p}</p>)}
+      </div>
+      <div data-reveal class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <Button href="/#contact">Get Started</Button>
+        <Button href="/about" variant="ghost">Meet Kyra</Button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Packages & pricing band -->
+  <div class="container-x mt-24">
+    <div
+      data-reveal="zoom"
+      class="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-teal to-teal-dark px-8 py-12 text-white shadow-lift sm:px-14 sm:py-16"
+    >
+      <svg
+        viewBox="0 0 400 200"
+        class="pointer-events-none absolute -right-16 -bottom-10 w-[28rem] text-white/10"
+        aria-hidden="true"
+      >
+        {
+          Array.from({ length: 13 }, (_, i) => (
+            <line
+              x1="200"
+              y1="200"
+              x2="200"
+              y2="20"
+              stroke="currentColor"
+              stroke-width="10"
+              stroke-linecap="round"
+              transform={`rotate(${-90 + i * 15} 200 200)`}
+            />
+          ))
+        }
+        <circle cx="200" cy="200" r="70" fill="currentColor"></circle>
+      </svg>
+      <div class="relative grid items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <p class="eyebrow text-white/80">{packages.eyebrow}</p>
+          <h2 class="heading-lg mt-4 text-white">{packages.title}</h2>
+          <p class="mt-4 max-w-2xl text-lg leading-relaxed text-white/80">{packages.text}</p>
+        </div>
+        <div class="lg:col-span-4 lg:text-right">
+          <Button href="/#contact" variant="light" size="lg">Get Started</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+---
+/**
+ * Sunrise brand mark (vector version of the logo's rising sun),
+ * used in the header and as a decorative motif. Crisp at any size.
+ */
+interface Props {
+  class?: string;
+  animated?: boolean;
+}
+const { class: className = "size-10", animated = false } = Astro.props;
+const rays = Array.from({ length: 13 }, (_, i) => -90 + (i * 180) / 12); // fan from left to right
+const gid = `sun-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg viewBox="0 0 100 60" class={className} aria-hidden="true">
+  <defs>
+    <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4b400"></stop>
+      <stop offset="1" stop-color="#f1654c"></stop>
+    </linearGradient>
+  </defs>
+  <g
+    class:list={[animated && "sun-rays"]}
+    stroke={`url(#${gid})`}
+    stroke-width="3.2"
+    stroke-linecap="round"
+  >
+    {
+      rays.map((deg) => {
+        const rad = (deg * Math.PI) / 180;
+        const x1 = 50 + Math.sin(rad) * 30;
+        const y1 = 56 - Math.cos(rad) * 30;
+        const x2 = 50 + Math.sin(rad) * 46;
+        const y2 = 56 - Math.cos(rad) * 46;
+        return (
+          <line x1={x1.toFixed(2)} y1={y1.toFixed(2)} x2={x2.toFixed(2)} y2={y2.toFixed(2)} />
+        );
+      })
+    }
+  </g>
+  <path d="M26 56a24 24 0 0 1 48 0z" fill={`url(#${gid})`}></path>
+  <rect x="14" y="55" width="72" height="3" rx="1.5" fill="#f1654c" opacity=".85"></rect>
+</svg>
+
+<style>
+  .sun-rays {
+    transform-origin: 50px 56px;
+    transition: transform 0.8s var(--ease-out-expo);
+  }
+  :global(.group:hover) .sun-rays {
+    transform: scale(1.08) rotate(4deg);
+  }
+</style>

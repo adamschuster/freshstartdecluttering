@@ -1,0 +1,127 @@
+---
+/**
+ * Interactive before/after comparison.
+ * Drag the handle (or use arrow keys) to reveal the "after" photo.
+ * Works with mouse, touch and keyboard — a native range input drives it.
+ */
+import Icon from "./Icon.astro";
+import type { Result } from "../data/results";
+import { img } from "../lib/url";
+
+interface Props {
+  result: Result;
+  id?: string;
+  class?: string;
+  eager?: boolean;
+}
+
+const { result, id, class: className = "", eager = false } = Astro.props;
+---
+
+<div
+  class:list={["ba relative overflow-hidden rounded-3xl bg-sand select-none", className]}
+  style="--pos:50%"
+  data-ba
+  id={id}
+>
+  <img
+    data-ba-before
+    src={img(`results/${result.id}-before.avif`)}
+    alt={result.before}
+    loading={eager ? "eager" : "lazy"}
+    class="absolute inset-0 size-full object-cover"
+    draggable="false"
+  />
+  <img
+    data-ba-after
+    src={img(`results/${result.id}-after.avif`)}
+    alt={result.after}
+    loading={eager ? "eager" : "lazy"}
+    class="ba-after absolute inset-0 size-full object-cover"
+    draggable="false"
+  />
+
+  <span
+    class="pointer-events-none absolute top-4 left-4 rounded-full bg-ink/70 px-3 py-1 text-xs font-semibold tracking-widest text-white uppercase backdrop-blur"
+    >Before</span
+  >
+  <span
+    class="pointer-events-none absolute top-4 right-4 rounded-full bg-teal/90 px-3 py-1 text-xs font-semibold tracking-widest text-white uppercase backdrop-blur"
+    >After</span
+  >
+
+  <!-- Divider + handle -->
+  <div class="ba-divider pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-[0_0_12px_rgb(0_0_0/0.35)]">
+    <span
+      class="ba-handle absolute top-1/2 left-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-ink shadow-lift"
+    >
+      <span class="flex">
+        <Icon name="arrowLeft" class="size-4" />
+        <Icon name="arrowRight" class="size-4" />
+      </span>
+    </span>
+  </div>
+
+  <input
+    type="range"
+    min="0"
+    max="100"
+    value="50"
+    step="1"
+    aria-label={`Compare before and after: ${result.label}`}
+    class="ba-range absolute inset-0 size-full cursor-ew-resize opacity-0"
+  />
+</div>
+
+<style>
+  .ba-after {
+    clip-path: inset(0 0 0 var(--pos));
+  }
+  .ba-divider {
+    left: var(--pos);
+    transform: translateX(-50%);
+  }
+  .ba-range:focus-visible ~ .ba-divider .ba-handle,
+  .ba:has(.ba-range:focus-visible) .ba-handle {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 3px;
+  }
+  .ba.is-intro .ba-after,
+  .ba.is-intro .ba-divider {
+    transition:
+      clip-path 1.4s var(--ease-out-expo),
+      left 1.4s var(--ease-out-expo);
+  }
+</style>
+
+<script>
+  /** Wire every [data-ba] slider on the page. */
+  document.querySelectorAll<HTMLElement>("[data-ba]").forEach((el) => {
+    const range = el.querySelector<HTMLInputElement>(".ba-range")!;
+    const set = (v: number | string) => el.style.setProperty("--pos", `${v}%`);
+    range.addEventListener("input", () => {
+      el.classList.remove("is-intro");
+      set(range.value);
+    });
+
+    // A gentle "peek" animation the first time the slider scrolls into view
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          io.disconnect();
+          el.classList.add("is-intro");
+          set(85);
+          setTimeout(() => set(20), 900);
+          setTimeout(() => {
+            set(50);
+            range.value = "50";
+          }, 1900);
+          setTimeout(() => el.classList.remove("is-intro"), 3400);
+        },
+        { threshold: 0.5 },
+      );
+      io.observe(el);
+    }
+  });
+</script>

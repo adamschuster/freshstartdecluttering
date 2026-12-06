@@ -1,0 +1,125 @@
+---
+import Button from "../Button.astro";
+import Icon from "../Icon.astro";
+import { hero } from "../../data/content";
+import { img } from "../../lib/url";
+---
+
+<section class="relative overflow-hidden pt-32 pb-20 sm:pt-40 lg:pt-44 lg:pb-28">
+  <!-- Soft animated light behind the hero -->
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div class="absolute -top-32 -left-24 size-[32rem] animate-float rounded-full bg-peach/40 blur-3xl"></div>
+    <div
+      class="absolute top-40 -right-32 size-[30rem] animate-float rounded-full bg-teal-light/30 blur-3xl [animation-delay:-4s]"
+    >
+    </div>
+    <div
+      class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-cream-50"
+    >
+    </div>
+  </div>
+
+  <div class="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+    <!-- Copy -->
+    <div class="lg:col-span-7">
+      <p data-reveal class="eyebrow">{hero.eyebrow}</p>
+      <h1 class="heading-xl mt-6">
+        {
+          hero.titleLines.map((line, i) => (
+            <span data-reveal style={`--reveal-delay:${80 + i * 100}ms`} class="block sm:whitespace-nowrap">
+              {line.text} <span class="text-gradient italic">{line.accent}</span>
+            </span>
+          ))
+        }
+      </h1>
+      <p data-reveal style="--reveal-delay:280ms" class="lead mt-7 max-w-xl">{hero.text}</p>
+
+      <div data-reveal style="--reveal-delay:380ms" class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <Button href="/#contact" size="lg">Get Started</Button>
+        <Button href="/#services" size="lg" variant="ghost" arrow={false}>Explore Services</Button>
+      </div>
+
+      <ul
+        data-reveal
+        style="--reveal-delay:480ms"
+        class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-ink-soft"
+      >
+        {
+          hero.trust.map((t) => (
+            <li class="flex items-center gap-2">
+              <span class="grid size-6 place-items-center rounded-full bg-teal/10 text-teal">
+                <Icon name="check" class="size-3.5" />
+              </span>
+              {t}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Portrait -->
+    <div class="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+      <div data-reveal="zoom" class="relative">
+        <!-- Rotating sunrise rays -->
+        <svg
+          viewBox="0 0 400 400"
+          class="absolute -inset-[18%] -z-10 animate-spin-slow text-sun/50"
+          aria-hidden="true"
+        >
+          {
+            Array.from({ length: 36 }, (_, i) => (
+              <line
+                x1="200"
+                y1="200"
+                x2="200"
+                y2="8"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-dasharray="2 10"
+                transform={`rotate(${i * 10} 200 200)`}
+              />
+            ))
+          }
+        </svg>
+
+        <div
+          class="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2.5rem] border-[6px] border-white shadow-lift"
+        >
+          <img
+            src={img("people/kyra.jpg")}
+            alt="Kyra, founder of Fresh Start Decluttering"
+            width="1080"
+            height="1394"
+            class="size-full object-cover"
+            fetchpriority="high"
+          />
+        </div>
+
+        <!-- Floating glass badges -->
+        <div
+          class="absolute -left-4 bottom-16 flex animate-float items-center gap-3 rounded-2xl border border-white/60 bg-white/75 p-3 pr-5 shadow-lift backdrop-blur-md sm:-left-10"
+        >
+          <span class="grid size-10 place-items-center rounded-xl bg-teal text-white">
+            <Icon name="shield" />
+          </span>
+          <span class="text-sm leading-tight">
+            <span class="block font-semibold text-ink">Founder-led</span>
+            <span class="text-ink-soft">&amp; insured</span>
+          </span>
+        </div>
+        <div
+          class="absolute -right-3 top-10 flex animate-float items-center gap-3 rounded-2xl border border-white/60 bg-white/75 p-3 pr-5 shadow-lift backdrop-blur-md [animation-delay:-3s] sm:-right-8"
+        >
+          <span class="grid size-10 place-items-center rounded-xl bg-coral text-white">
+            <Icon name="calendar" />
+          </span>
+          <span class="text-sm leading-tight">
+            <span class="block font-semibold text-ink">Free</span>
+            <span class="text-ink-soft">consultation</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

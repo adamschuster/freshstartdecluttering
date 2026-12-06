@@ -1,0 +1,68 @@
+---
+/** "Ready for a fresh start?" block with the contact form. Used on every page. */
+import ContactForm from "./ContactForm.astro";
+import Icon from "./Icon.astro";
+import { contact } from "../data/content";
+import { site } from "../config/site";
+import { img } from "../lib/url";
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+const { title = contact.title, text = contact.text } = Astro.props;
+---
+
+<section id="contact" class="section relative overflow-hidden">
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div class="absolute bottom-0 -left-40 size-[34rem] rounded-full bg-peach/35 blur-3xl"></div>
+    <div class="absolute top-20 right-0 size-[26rem] rounded-full bg-teal-light/25 blur-3xl"></div>
+  </div>
+
+  <div class="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <p data-reveal class="eyebrow">{contact.eyebrow}</p>
+      <h2 data-reveal style="--reveal-delay:80ms" class="heading-lg mt-4">{title}</h2>
+      <p data-reveal style="--reveal-delay:160ms" class="lead mt-6">{text}</p>
+
+      <ul class="mt-10 space-y-5" data-reveal-stagger="100">
+        <li data-reveal class="flex gap-4">
+          <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-white text-teal shadow-soft">
+            <Icon name="calendar" />
+          </span>
+          <span>
+            <span class="block font-semibold">Free consultation</span>
+            <span class="text-ink-soft">Phone or in-person — we’ll talk through your goals.</span>
+          </span>
+        </li>
+        <li data-reveal class="flex gap-4">
+          <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-white text-teal shadow-soft">
+            <Icon name="pin" />
+          </span>
+          <span>
+            <span class="block font-semibold">Charlottesville, VA &amp; beyond</span>
+            <span class="text-ink-soft">{site.serviceAreaNote}</span>
+          </span>
+        </li>
+      </ul>
+
+      <div data-reveal class="mt-10 hidden items-center gap-4 lg:flex">
+        <img
+          src={img("people/kyra.jpg")}
+          alt=""
+          loading="lazy"
+          class="size-14 rounded-full object-cover object-top ring-4 ring-white"
+        />
+        <p class="text-sm text-ink-soft">
+          <span class="block font-semibold text-ink">Kyra</span>
+          Founder, {site.legalName}
+        </p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7" data-reveal="right">
+      <p class="mb-4 font-display text-2xl font-semibold">Send me a message</p>
+      <ContactForm />
+    </div>
+  </div>
+</section>

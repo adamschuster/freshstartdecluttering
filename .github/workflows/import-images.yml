@@ -1,0 +1,35 @@
+# ONE-TIME helper: copies the photos from the old Webflow site into this repo
+# (public/images/) and commits them, so the new site never depends on Webflow.
+# Run it from the Actions tab → "Import images from Webflow" → "Run workflow".
+name: Import images from Webflow
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Download images
+        run: node scripts/fetch-images.mjs
+
+      - name: Commit images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images
+          if git diff --cached --quiet; then
+            echo "Images already up to date — nothing to commit."
+          else
+            git commit -m "Import site images from Webflow"
+            git push
+          fi

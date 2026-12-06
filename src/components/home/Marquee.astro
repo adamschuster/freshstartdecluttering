@@ -1,0 +1,29 @@
+---
+/** Slow-scrolling ribbon of the spaces Kyra organizes (from the service pages). */
+import SunMark from "../SunMark.astro";
+
+const words = [
+  "Pantries & Closets",
+  "Bedrooms",
+  "Living Spaces",
+  "Garages & Attics",
+  "Home Offices",
+  "Packing & Unpacking",
+  "Downsizing",
+];
+---
+
+<div class="relative overflow-hidden border-y border-ink/5 bg-white/60 py-5" aria-hidden="true">
+  <div
+    class="flex w-max animate-marquee gap-10 whitespace-nowrap [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] hover:[animation-play-state:paused]"
+  >
+    {
+      [...words, ...words].map((w) => (
+        <span class="flex items-center gap-10 font-display text-2xl text-ink/70 italic sm:text-3xl">
+          {w}
+          <SunMark class="h-5 w-auto opacity-70" />
+        </span>
+      ))
+    }
+  </div>
+</div>
