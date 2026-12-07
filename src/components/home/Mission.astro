@@ -1,6 +1,7 @@
 ---
 import Button from "../Button.astro";
 import { mission, packages } from "../../data/content";
+import { site } from "../../config/site";
 import { img } from "../../lib/url";
 ---
 
@@ -71,7 +72,12 @@ import { img } from "../../lib/url";
           <h2 class="heading-lg mt-4 text-white">{packages.title}</h2>
           <p class="mt-4 max-w-2xl text-lg leading-relaxed text-white/80">{packages.text}</p>
         </div>
-        <div class="lg:col-span-4 lg:text-right">
+        <div class="flex flex-col items-start gap-6 lg:col-span-4 lg:items-end lg:text-right">
+          <!-- Hourly rate (set in src/config/site.ts) -->
+          <p class="font-display font-semibold text-white">
+            <span class="text-6xl sm:text-7xl">${site.rate.perHour}</span>
+            <span class="text-2xl font-normal text-white/70"> / hour</span>
+          </p>
           <Button href="/#contact" variant="light" size="lg">Get Started</Button>
         </div>
       </div>
